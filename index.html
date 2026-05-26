@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Ballistics</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <h1>Basic Ballistics</h1>
+
+    <section class="card inputs-card">
+      <h2>Inputs</h2>
+
+      <div class="input-grid">
+        <div class="input-group full-width">
+          <label for="velocityMode">Velocity Mode</label>
+          <select id="velocityMode">
+            <option value="known">I know my muzzle velocity</option>
+            <option value="estimate">Estimate my muzzle velocity</option>
+          </select>
+        </div>
+
+        <div id="knownVelocitySection" class="input-group">
+          <label for="knownVelocity">Muzzle Velocity (fps)</label>
+          <input type="number" id="knownVelocity" value="3000">
+        </div>
+
+        <div id="estimatedVelocitySection" class="input-section full-width hidden">
+          <div class="input-group">
+            <label for="advertisedVelocity">Advertised / Box Velocity (fps)</label>
+            <input type="number" id="advertisedVelocity" value="3250">
+          </div>
+
+          <div class="input-group">
+            <label for="testBarrelLength">Advertised Test Barrel Length (in)</label>
+            <input type="number" id="testBarrelLength" value="20">
+          </div>
+
+          <div class="input-group">
+            <label for="barrelLength">Your Barrel Length (in)</label>
+            <input type="number" id="barrelLength" value="16">
+          </div>
+
+          <div class="input-group">
+            <label for="fpsLossPerInch">Velocity Loss Per Inch (fps)</label>
+            <input type="number" id="fpsLossPerInch" value="30">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="weight">Bullet Weight (gr)</label>
+          <input type="number" id="weight" value="55">
+        </div>
+
+        <div class="input-group">
+          <label for="hob">Height Over Bore (in)</label>
+          <input type="number" id="hob" value="2.7">
+        </div>
+
+        <div class="input-group">
+          <label for="zero">Zero Distance (yd)</label>
+          <input type="number" id="zero" value="50">
+        </div>
+
+        <div class="input-group">
+          <label for="vitalZone">Vital Zone Diameter (in)</label>
+          <input type="number" id="vitalZone" value="8">
+        </div>
+
+        <div class="input-group button-group">
+          <button id="calculate">Calculate</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card summary-section">
+      <h2>Trajectory Summary</h2>
+      <p id="velocityNote" class="note"></p>
+      <div id="trajectorySummary" class="summary-grid">
+        <div><strong>Near Zero:</strong> --</div>
+        <div><strong>Far Zero:</strong> --</div>
+        <div><strong>Maximum Ordinate:</strong> --</div>
+        <div><strong>2500 FPS Range:</strong> --</div>
+        <div><strong>Mean Point Blank Range:</strong> --</div>
+      </div>
+    </section>
+
+    <section class="card chart-section">
+      <h2>Projectile Path</h2>
+      <canvas id="trajectoryChart"></canvas>
+    </section>
+
+    <section class="card table-section">
+      <h2>Trajectory Table</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Distance (yd)</th>
+            <th>Path (in)</th>
+            <th>Velocity (fps)</th>
+            <th>Energy (ft-lbs)</th>
+          </tr>
+        </thead>
+        <tbody id="trajectoryTable"></tbody>
+      </table>
+    </section>
+  
+    <section class="card notes-section">
+      <h2>More Information</h2>
+      <div id="userNotes" class="static-text" role="region" aria-label="Notes / Reference Information">This website serves to be a tool for intermediate shooters to better use their existing non-precision optics and understand their chosen zeros
+
+BE ADVISED - This tool makes lots of assumptions. Nothing beats touching grass and finding your own Data Of Previous Engagements(DOPE)
+
+Definitions - 
+
+Maximum Ordinate - Maximum height your bullet will reach ABOVE your optic line (another reason 100yd zeros are kino)
+2500 FPS Range - Distance at which your bullet's velocity is no longer >2500Fps.
+               - 5.56 derives it's terminal effect on target from velocity.
+               - 2500fps is the threshold at which performance plumments
+MEAN POINT BLANK RANGE - Distance at which your rounds will stay within a envelope
+
+Watch this video by HOP to better understand 
+Point. Shoot. Repeat - https://youtu.be/WUxvrfiYQ4c?si=zK68FnS2iPX_ta_I
+
+Extra Resources:
+Scope Zeroing - https://8541tactical.com/scope%20zero.php
+Is there a "Best Zero" - https://youtu.be/9qkKJyMtpVI?si=xkUY5p7GS35KTpcu
+</div>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
