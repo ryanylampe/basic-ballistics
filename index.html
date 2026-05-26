@@ -60,8 +60,19 @@
         </div>
 
         <div class="input-group">
-          <label for="zero">Zero Distance (yd)</label>
-          <input type="number" id="zero" value="50">
+          <label for="zeroPreset">Zero Distance</label>
+          <select id="zeroPreset">
+            <option value="25">25 yd</option>
+            <option value="36">36 yd</option>
+            <option value="50" selected>50 yd</option>
+            <option value="100">100 yd</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+
+        <div id="customZeroSection" class="input-group hidden">
+          <label for="customZero">Custom Zero Distance (yd)</label>
+          <input type="number" id="customZero" value="50">
         </div>
 
         <div class="input-group">
@@ -75,8 +86,37 @@
       </div>
     </section>
 
+    <section class="card chart-section">
+      <h2>Flight Path</h2>
+      <div class="chart-layout">
+        <div class="chart-main">
+          <canvas id="trajectoryChart"></canvas>
+        </div>
+
+        <aside class="chart-controls" aria-label="Chart display controls">
+          <h3>Chart Display</h3>
+          <label class="checkbox-row"><input type="checkbox" id="showLineOfSight" checked> Line of Sight</label>
+          <label class="checkbox-row"><input type="checkbox" id="showProjectilePath" checked> Projectile Path</label>
+          <label class="checkbox-row"><input type="checkbox" id="showVelocity" checked> Velocity</label>
+          <label class="checkbox-row"><input type="checkbox" id="showThreshold" checked> 2500 FPS Threshold</label>
+          <label class="checkbox-row"><input type="checkbox" id="showZeroIntersections" checked> Zero Intersections</label>
+          <label class="checkbox-row"><input type="checkbox" id="showVitalZone" checked> Vital Zone Envelope</label>
+          <label class="checkbox-row"><input type="checkbox" id="showDataPoints"> Data Points</label>
+
+          <hr>
+
+          <h3>Compare Zeros</h3>
+          <label class="checkbox-row"><input type="checkbox" class="compare-zero" value="25"> 25 yd Zero</label>
+          <label class="checkbox-row"><input type="checkbox" class="compare-zero" value="36"> 36 yd Zero</label>
+          <label class="checkbox-row"><input type="checkbox" class="compare-zero" value="50"> 50 yd Zero</label>
+          <label class="checkbox-row"><input type="checkbox" class="compare-zero" value="100"> 100 yd Zero</label>
+          <p class="control-note">Comparison lines keep all other inputs constant.</p>
+        </aside>
+      </div>
+    </section>
+
     <section class="card summary-section">
-      <h2>Trajectory Summary</h2>
+      <h2>Ballistic Summary</h2>
       <p id="velocityNote" class="note"></p>
       <div id="trajectorySummary" class="summary-grid">
         <div><strong>Near Zero:</strong> --</div>
@@ -85,11 +125,6 @@
         <div><strong>2500 FPS Range:</strong> --</div>
         <div><strong>Mean Point Blank Range:</strong> --</div>
       </div>
-    </section>
-
-    <section class="card chart-section">
-      <h2>Projectile Path</h2>
-      <canvas id="trajectoryChart"></canvas>
     </section>
 
     <section class="card table-section">
@@ -102,6 +137,10 @@
             <th>Path (in)</th>
             <th>Velocity (fps)</th>
             <th>Energy (ft-lbs)</th>
+            <th>Holdover (in)</th>
+            <th>Holdover (MOA)</th>
+            <th>Holdover (Mils)</th>
+            <th>Time of Flight (sec)</th>
           </tr>
         </thead>
         <tbody id="trajectoryTable"></tbody>
